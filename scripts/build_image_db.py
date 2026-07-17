@@ -151,7 +151,8 @@ def build(db_path: Path, force_all: bool) -> BuildResult:
             else:
                 cmd = [
                     "cargo", "run", "--manifest-path", "../overmax/Cargo.toml",
-                    "-p", "overmax-data", "--bin", "db_builder", "--",
+                    "-p", "overmax-data", "--bin", "db_builder",
+                    "--features", "db_builder", "--",
                     "--image-dir", str(tmp_path), "--db-path", str(db_path)
                 ]
             print(f"[Build] Rust db_builder 실행: {' '.join(cmd)}")
